@@ -1,14 +1,15 @@
 class Solution {
 public:
     bool isPalindrome(int x) {
-        if(x<0) return false;
         int og=x;
-        long long rev=0;
-        while(x>0){
-            int deg=x%10;
-            rev=rev*10+deg;
+        long long sum=0;
+        while(x!=0){
+            int ld=x%10;
+            sum=sum*10+ld;
             x/=10;
         }
-        return rev==og;
+        if(sum<0) return false;
+        if(og==sum) return true;
+        else return false;
     }
 };
